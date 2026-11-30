@@ -6,6 +6,7 @@ import com.iddx.utils.FindByDynamic;
 import lombok.Getter;
 import lombok.extern.java.Log;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 
 import java.math.BigDecimal;
@@ -94,6 +95,8 @@ public class TradingPage extends BasePage {
     @FindByDynamic(xpath = "//*[@data-testid='toast-message']")
     protected String toastMessage;
 
+    @FindByDynamic(xpath = "//*[@data-testid='btn-dismiss-toast']")
+    protected String buttonDismissToast;
 
     @FindByDynamic(xpath = "//*[@data-testid='tab-open-orders']")
     protected String buttonTabOpenOrders;
@@ -271,6 +274,16 @@ public class TradingPage extends BasePage {
         }
         return matches;
     }
+
+    public void dismissAllToasts() {
+        for (int i = 0; i < 10 && verifyIfExist(buttonDismissToast); i++) {
+            try {
+                getElements(buttonDismissToast).getFirst().click();
+            } catch (StaleElementReferenceException | IndexOutOfBoundsException ignored) {
+            }
+        }
+    }
+
 
     public void tradeCoinByQuickPercentage(GlobalConstant.TRADING_ACTION action, int orderPrice, GlobalConstant.QUICK_PERCENTAGE quickPercentage) {
 

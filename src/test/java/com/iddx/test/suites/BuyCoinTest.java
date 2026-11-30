@@ -12,6 +12,8 @@ import org.testng.asserts.SoftAssert;
 @Setter
 @Log
 public class BuyCoinTest extends BaseTest {
+    // TODO: keep login and driver information, so it doesn't need to keep open browser and login again
+
     @Test
     public void verifyDashboardComponent(){
         log.info("Viewing Trading Dashboard");
